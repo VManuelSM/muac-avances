@@ -1,0 +1,421 @@
+/* Estilos de los layouts institucionales. */
+
+/* ——— Fondo continuo ———
+   Capa global que no se remonta al navegar, así que el navegador puede
+   interpolar el color entre slides en vez de cortarlo. Los layouts son
+   transparentes y solo declaran qué fondo piden (ver global-bottom.vue). */
+.hgo-fondo {
+  background-color: var(--hgo-fondo-color, var(--surface-card));
+  inset: 0;
+  position: absolute;
+  transition: background-color var(--transition-duration-slow)
+    var(--transition-easing-in-out);
+  z-index: var(--z-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hgo-fondo { transition-duration: 1ms; }
+}
+
+/* ——— Franja institucional (global-bottom) ——— */
+.hgo-franja {
+  align-items: center;
+  background-color: var(--brand-primary);
+  bottom: 0;
+  color: var(--text-inverse);
+  display: flex;
+  font-size: 0.6rem;
+  gap: var(--space-3);
+  height: var(--space-8);
+  left: 0;
+  letter-spacing: 0.04em;
+  padding: 0 var(--space-6);
+  position: absolute;
+  right: 0;
+  transition: opacity var(--transition-duration-slow)
+    var(--transition-easing-in-out);
+  z-index: var(--z-sticky);
+}
+
+.hgo-franja--oculta {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hgo-franja { transition-duration: 1ms; }
+}
+
+.hgo-franja__escudo {
+  filter: brightness(0) invert(1);
+  height: var(--icon-md);
+  width: auto;
+}
+
+.hgo-franja__dependencia { flex: 1; opacity: 0.92; }
+
+.hgo-franja__folio {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+/* La franja ocupa espacio real: los layouts reservan el hueco. */
+.slidev-layout { padding-bottom: calc(var(--space-8) + var(--space-6)); }
+
+/* ——— Portada ——— */
+.hgo-portada {
+  align-items: flex-start;
+  color: var(--text-inverse);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.hgo-portada > * { width: 100%; }
+
+.hgo-portada h1,
+.hgo-portada h2,
+.hgo-portada h3 { color: var(--text-inverse); }
+
+.hgo-portada h1 { font-size: 2.75rem; max-width: 18ch; }
+
+.hgo-portada p { color: rgba(255, 255, 255, 0.85); }
+
+.hgo-portada__escudo {
+  height: var(--space-16);
+  width: auto;
+}
+
+.hgo-portada__dependencia {
+  border-left: 3px solid var(--brand-secondary);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.08em;
+  margin-top: var(--space-4);
+  padding-left: var(--space-3);
+  text-transform: uppercase;
+}
+
+.hgo-portada__pie {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  font-size: 0.75rem;
+  gap: var(--space-6);
+  justify-content: space-between;
+  padding-top: var(--space-3);
+}
+
+/* ——— Separador de sección ——— */
+.hgo-seccion {
+  align-items: flex-start;
+  border-left: var(--space-2) solid var(--brand-secondary);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+.hgo-seccion__ordinal {
+  color: var(--brand-secondary);
+  font-size: 3.5rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.hgo-seccion h1 { font-size: 2.5rem; margin-top: var(--space-2); }
+
+/* ——— Contenido ——— */
+.hgo-contenido__titulo {
+  border-bottom: 2px solid var(--brand-secondary);
+  padding-bottom: var(--space-3);
+}
+
+/* ——— Indicador ——— */
+.hgo-indicador {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Prefijo .slidev-layout para ganarle a `.slidev-layout p` de base.css:
+   ambas son clase+elemento, pero sin el prefijo pierde y la cifra sale gris. */
+.slidev-layout .hgo-indicador__cifra {
+  color: var(--brand-primary);
+  font-size: 5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.hgo-indicador__unidad {
+  color: var(--brand-secondary);
+  font-size: 1.75rem;
+  font-weight: var(--font-weight-medium);
+  margin-left: var(--space-2);
+}
+
+.slidev-layout .hgo-indicador__etiqueta {
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: var(--font-weight-medium);
+  margin-top: var(--space-4);
+  max-width: 28ch;
+}
+
+.hgo-indicador__cuerpo { margin-top: var(--space-4); }
+
+/* ——— Gráfica ——— */
+.hgo-grafica {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hgo-grafica__figura {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  margin: var(--space-4) 0 0;
+  min-height: 0;
+}
+
+.hgo-grafica__figura img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Columna que aloja la gráfica y su remate. `min-height: 0` es lo que le da
+   a Chart.js una caja de altura definida en vez de una que crece con el
+   lienzo. */
+.hgo-grafica__cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.hgo-grafica__cuerpo:empty { display: none; }
+
+.hgo-grafica__nota {
+  border-top: 1px solid var(--border-default);
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  line-height: 1.4;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+/* ——— Contenedor de Chart.js ——— */
+.hgo-chart {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  width: 100%;
+}
+
+/* Sin `!important` sobre el lienzo: Chart.js escribe sus propios estilos en
+   línea a partir del tamaño del contenedor, y forzarlos rompe el cálculo. */
+
+/* ——— Tarjetas de cifra ——— */
+.hgo-tarjetas {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  margin: var(--space-5) 0;
+}
+
+.hgo-tarjeta {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  border-top: var(--space-1) solid var(--brand-primary);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+}
+
+.hgo-tarjeta--aviso { border-top-color: var(--alert-warning); }
+.hgo-tarjeta--alerta { border-top-color: var(--alert-error); }
+.hgo-tarjeta--exito { border-top-color: var(--alert-success); }
+
+.slidev-layout .hgo-tarjeta__n {
+  color: var(--brand-primary);
+  font-size: 2.25rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.hgo-tarjeta--aviso .hgo-tarjeta__n { color: var(--alert-warning); }
+.hgo-tarjeta--alerta .hgo-tarjeta__n { color: var(--alert-error); }
+.hgo-tarjeta--exito .hgo-tarjeta__n { color: var(--alert-success); }
+
+.hgo-tarjeta__t {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-top: var(--space-2);
+}
+
+.hgo-tarjeta__t :is(p, ul, li) { margin: 0; }
+
+/* ——— Cifra protagonista dentro de una lámina de contenido ——— */
+.slidev-layout .hgo-cifrota {
+  color: var(--brand-primary);
+  font-size: 4.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0;
+}
+
+.slidev-layout .hgo-cifrota__pie {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-medium);
+  margin: var(--space-3) auto 0;
+  max-width: 34ch;
+}
+
+/* ——— Remate: la conclusión que acompaña a una gráfica ——— */
+.hgo-remate {
+  background-color: var(--surface-app);
+  border-left: 3px solid var(--brand-secondary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.hgo-remate strong { color: var(--text-primary); }
+
+.hgo-remate--alerta {
+  background-color: var(--surface-alert-bg-error);
+  border-left-color: var(--alert-error);
+}
+
+.hgo-remate--alerta strong { color: var(--alert-error); }
+
+/* ——— Trayectos ——— */
+.hgo-trayectos {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr 1fr;
+  margin: var(--space-5) 0;
+}
+
+.hgo-trayecto {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-left: var(--space-1) solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+.slidev-layout .hgo-trayecto h3 {
+  align-items: baseline;
+  display: flex;
+  font-size: 1rem;
+  gap: var(--space-2);
+  justify-content: space-between;
+  margin: 0;
+}
+
+.hgo-trayecto h3 span {
+  background-color: var(--brand-secondary);
+  border-radius: var(--radius-full);
+  color: var(--text-inverse);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  min-width: 1.6em;
+  padding: 0.1em 0.5em;
+  text-align: center;
+}
+
+.slidev-layout .hgo-trayecto p {
+  font-size: 0.7rem;
+  line-height: 1.4;
+  margin: var(--space-2) 0 0;
+}
+
+/* ——— Dos columnas ——— */
+.hgo-doble {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: 1fr 1fr;
+}
+
+.slidev-layout .hgo-doble h3 {
+  border-bottom: 2px solid var(--brand-secondary);
+  margin-top: 0;
+  padding-bottom: var(--space-2);
+}
+
+/* ——— Cita de fuente ——— */
+.hgo-fuente {
+  color: var(--text-muted);
+  display: block;
+  font-size: 0.6rem;
+  line-height: 1.4;
+  margin-top: var(--space-4);
+}
+
+.hgo-fuente::before {
+  color: var(--brand-secondary);
+  content: 'Fuente: ';
+  font-weight: var(--font-weight-semibold);
+}
+
+.hgo-fuente--faltante {
+  background-color: var(--surface-alert-bg-error);
+  border: 1px dashed var(--alert-error);
+  border-radius: var(--radius-sm);
+  color: var(--alert-error);
+  padding: var(--space-1) var(--space-2);
+}
+
+.hgo-fuente--faltante::before { content: '⚠ Falta fuente del dato: '; color: inherit; }
+
+/* ——— Cierre ——— */
+.hgo-cierre {
+  align-items: flex-start;
+  color: var(--text-inverse);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+}
+
+.hgo-cierre__contacto,
+.hgo-cierre__leyenda { width: 100%; }
+
+.hgo-cierre h1,
+.hgo-cierre h2 { color: var(--text-inverse); }
+
+.hgo-cierre p { color: rgba(255, 255, 255, 0.85); }
+
+.hgo-cierre__contacto {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.8rem;
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+}
+
+.hgo-cierre__leyenda {
+  font-size: 0.6rem;
+  line-height: 1.5;
+  margin-top: var(--space-4);
+  max-width: 70ch;
+  opacity: 0.7;
+}

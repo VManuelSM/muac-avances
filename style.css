@@ -1,0 +1,179 @@
+/**
+ * Estilos propios del deck. El tema `hidalgo` ya trae color, tipografía y
+ * layouts; aquí solo va lo que esta presentación necesita de más.
+ */
+
+/* Contexto de apilamiento propio por lámina. Es lo que permite que
+   <FiguraFondo> y <CampoWebGL> usen `z-index: -1` y queden detrás del texto
+   pero por delante de la capa `.hgo-fondo` del tema, que vive fuera del
+   layout. */
+.slidev-layout { isolation: isolate; }
+
+/* ——— Transiciones de lámina ———
+   El deck corre en `transition: view-transition`. Eso parte cada cambio de
+   lámina en dos capas independientes:
+
+   1. `root` — todo lo que no tiene identidad propia. Se le da el barrido
+      lateral de siempre, con las reglas de abajo.
+   2. Cada elemento con `view-transition-name` —los <Aro>— se saca del root y
+      el navegador lo interpola por su cuenta: de la posición y el tamaño que
+      tenía en la lámina anterior a los de la siguiente. Eso es lo que hace
+      que la figura viaje y cambie de tamaño en vez de aparecer y desaparecer.
+
+   Requiere la View Transitions API. Donde no exista, el cambio es un corte
+   seco y todo lo demás sigue funcionando igual. */
+
+::view-transition-old(root) {
+  animation: vt-sale 480ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-entra 480ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes vt-sale {
+  to { opacity: 0; transform: translateX(-4%) scale(0.98); }
+}
+
+@keyframes vt-entra {
+  from { opacity: 0; transform: translateX(4%) scale(1.02); }
+}
+
+/* El viaje de las figuras va más lento que el barrido del fondo: si duran lo
+   mismo, el aro llega antes de que se lea que se movió. */
+::view-transition-group(*) {
+  animation-duration: 760ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+}
+
+/* ——— Composición de lámina ——— */
+
+/* El título se queda anclado arriba con su subrayado; el cuerpo se centra en
+   el alto que sobra. Con láminas tan escuetas como estas, alinearlo todo
+   arriba deja media plantilla vacía y se lee como inacabado. */
+.slidev-layout.hgo-contenido {
+  display: flex;
+  flex-direction: column;
+}
+
+.slidev-layout.hgo-contenido > .medio {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* Subtítulo colgado del título: la pregunta que la lámina responde. */
+.slidev-layout .bajada {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-style: italic;
+  margin: var(--space-2) 0 0;
+}
+
+/* El remate que cierra la lámina necesita aire propio cuando viene detrás de
+   un bloque —lista, tabla, tarjetas o gráfico—. Sin esto se pega al último
+   renglón y se lee como parte de él en vez de como la conclusión. */
+.slidev-layout .medio > :is(.golpes, table, .hgo-tarjetas, .cro, .act, .can, .tray) + p {
+  margin-top: var(--space-6);
+}
+
+/* Los gráficos llevan su propio aire arriba y abajo. Se declara en el
+   contenedor y no por adyacencia, para que valga igual si quedan al inicio,
+   en medio o al final de la lámina. */
+.slidev-layout .medio > :is(.can, .cro, .act, .tray) {
+  margin-block: var(--space-5);
+}
+
+/* <Trayectoria> ya trae su propio margen superior para la etiqueta del riel;
+   duplicarlo la empuja fuera de la lámina. */
+.slidev-layout .medio > .tray { margin-top: 0; }
+
+/* Figura a la izquierda, texto a la derecha. La figura manda el ancho de su
+   columna; el texto se queda con el resto. */
+.slidev-layout .duo {
+  align-items: center;
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: var(--duo-fig, 38%) 1fr;
+  width: 100%;
+}
+
+/* La columna de texto conserva su ritmo propio: los párrafos del markdown
+   llegan sin margen y sin esto se leen como un solo bloque. */
+.slidev-layout .duo > div > p { margin: 0 0 var(--space-4); }
+.slidev-layout .duo > div > p:last-child { margin-bottom: 0; }
+
+/* Lista de golpes cortos: un renglón por idea, sin viñeta. */
+.slidev-layout .golpes {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  margin: var(--space-6) 0 0;
+  padding: 0;
+}
+
+.slidev-layout .golpes li {
+  border-left: 3px solid var(--brand-secondary);
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  padding-left: var(--space-4);
+}
+
+/* Hijo directo: si no, la regla alcanza también a los <span> anidados —como
+   .pendiente— y los vuelve bloque a ancho completo. */
+.slidev-layout .golpes li > span {
+  color: var(--text-muted);
+  display: block;
+  font-size: 0.75rem;
+  margin-top: var(--space-1);
+}
+
+/* Variante de la lista de golpes para la columna "qué falta": el acento pasa a
+   guinda porque ahí es donde está la petición de la sesión. */
+.slidev-layout .golpes--pide li { border-left-color: var(--brand-primary); }
+
+/* Dos columnas con encabezado propio: activos listos frente a lo que falta. */
+.slidev-layout .balance {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+
+.slidev-layout .balance h3 {
+  border-bottom: 2px solid var(--brand-secondary);
+  font-size: 0.95rem;
+  margin: 0;
+  padding-bottom: var(--space-2);
+}
+
+.slidev-layout .balance > div:last-child h3 {
+  border-bottom-color: var(--brand-primary);
+}
+
+.slidev-layout .balance .golpes { margin-top: var(--space-4); }
+.slidev-layout .balance .golpes li { font-size: 0.85rem; }
+
+/* Marca de pendiente. Debe verse feo a propósito: si llega así a la sala,
+   es que no se confirmó el dato. */
+.pendiente {
+  background: var(--surface-alert-bg-warning);
+  border: 1px dashed var(--alert-warning);
+  border-radius: var(--radius-sm);
+  color: #7a5c00;
+  font-size: 0.85em;
+  font-weight: var(--font-weight-semibold);
+  padding: 0.05em 0.4em;
+  white-space: nowrap;
+}

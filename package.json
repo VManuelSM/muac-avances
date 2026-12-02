@@ -1,0 +1,22 @@
+{
+  "name": "muac-avances",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export --format png --output export --wait 2000",
+    "start": "slidev --remote $SLIDEV_REMOTE_PASSWORD --port ${PORT:-3030}"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.0.0",
+    "@slidev/theme-default": "^0.25.0",
+    "slidev-theme-hidalgo": "file:./theme"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.62.1"
+  }
+}

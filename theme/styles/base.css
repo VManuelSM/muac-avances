@@ -1,0 +1,135 @@
+/**
+ * Base tipográfica y de color.
+ *
+ * Nota sobre tamaños: el canvas mide 980px de ancho y Slidev lo escala al
+ * viewport. Proyectando a 1920px el factor es ~1.96, así que 1rem en el canvas
+ * se ve como ~31px reales. Por eso el cuerpo va en 1rem y no en 24px: fijar
+ * 24px aquí daría ~47px proyectados y cabrían cuatro renglones por slide.
+ */
+
+.slidev-layout {
+  --slidev-code-radius: var(--radius-md);
+  /* Sin esto el fondo de marca solo cubre la altura del contenido y queda
+     una banda blanca al pie del slide. */
+  box-sizing: border-box;
+  min-height: 100%;
+  /* Transparente a propósito: el color lo pone la capa `.hgo-fondo`, que
+     persiste entre slides y por eso puede interpolarlo. Un fondo opaco aquí
+     la taparía y volvería el cambio un corte seco. */
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-main), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.55;
+  padding: var(--space-10) var(--space-12) var(--space-16);
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3,
+.slidev-layout h4 {
+  color: var(--brand-primary);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.slidev-layout h1 {
+  font-size: 2.25rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.015em;
+}
+
+.slidev-layout h2 { font-size: 1.6rem; }
+.slidev-layout h3 { font-size: 1.25rem; }
+
+.slidev-layout h4 {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.slidev-layout p,
+.slidev-layout li { color: var(--text-secondary); }
+
+.slidev-layout strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.slidev-layout a {
+  color: var(--action-primary);
+  text-decoration-color: var(--brand-secondary);
+  text-underline-offset: 3px;
+}
+
+.slidev-layout a:hover { color: var(--action-primary-hover); }
+
+.slidev-layout code {
+  background-color: var(--gray-100);
+  border-radius: var(--radius-sm);
+  color: var(--brand-primary);
+  padding: 0.1em 0.35em;
+}
+
+.slidev-layout pre {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.slidev-layout pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+.slidev-layout blockquote {
+  background-color: var(--gray-50);
+  border-left: 4px solid var(--brand-secondary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-secondary);
+  padding: var(--space-4) var(--space-6);
+}
+
+.slidev-layout hr {
+  border: none;
+  border-top: 1px solid var(--border-default);
+  margin: var(--space-6) 0;
+}
+
+/* Tablas — cifras alineadas a la derecha con ancho de dígito constante */
+.slidev-layout table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.slidev-layout th {
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+}
+
+.slidev-layout td {
+  border-bottom: 1px solid var(--border-default);
+  padding: var(--space-2) var(--space-3);
+}
+
+.slidev-layout tbody tr:nth-child(even) { background-color: var(--gray-50); }
+
+.slidev-layout td.cifra,
+.slidev-layout th.cifra {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Markdown emite `style="text-align:right"` para columnas `---:`, no una
+   clase. Se enganchan aquí para que las cifras alineen por dígito. */
+.slidev-layout td[style*="right"],
+.slidev-layout th[style*="right"] { font-variant-numeric: tabular-nums; }

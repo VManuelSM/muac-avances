@@ -1,0 +1,51 @@
+{
+  "name": "slidev-theme-hidalgo",
+  "version": "1.0.0",
+  "description": "Tema Slidev institucional — DGT / COEMERE / UPLAPH, Gobierno del Estado de Hidalgo",
+  "license": "UNLICENSED",
+  "type": "module",
+  "keywords": [
+    "slidev-theme",
+    "slidev",
+    "hidalgo",
+    "uplaph",
+    "coemere"
+  ],
+  "engines": {
+    "slidev": ">=52.0.0"
+  },
+  "files": [
+    "layouts",
+    "components",
+    "styles",
+    "assets",
+    "scripts",
+    "global-bottom.vue"
+  ],
+  "scripts": {
+    "tokens:build": "node scripts/build-tokens.mjs"
+  },
+  "devDependencies": {
+    "hidalgo-design-token-system": "github:VManuelSM/hidalgo-design-token-system#main"
+  },
+  "peerDependencies": {
+    "@slidev/types": ">=52.0.0"
+  },
+  "slidev": {
+    "colorSchema": "light",
+    "highlighter": "shiki",
+    "defaults": {
+      "fonts": {
+        "sans": "Montserrat",
+        "mono": "Fira Code",
+        "weights": "300,400,500,600,700"
+      },
+      "aspectRatio": "16/9",
+      "canvasWidth": 980,
+      "transition": "fade-out"
+    }
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7"
+  }
+}

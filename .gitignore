@@ -1,0 +1,14 @@
+node_modules/
+
+# Artefactos de compilación y exportación: se regeneran con npm run build/export
+dist/
+export/
+
+# Slidev
+.slidev/
+components.d.ts
+
+.DS_Store
+*.log
+.env
+.env.*
