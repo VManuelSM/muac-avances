@@ -3,7 +3,6 @@ theme: hidalgo
 title: MUAC — avances y ruta crítica de insumos
 dependencia: COEMERE · Agencia de Transformación Digital
 layout: portada
-ponente: Por confirmar · COEMERE
 fecha: Diciembre de 2026
 transition: view-transition
 drawings:
@@ -13,9 +12,9 @@ drawings:
 <RedWebGL inverso :nodos="9" :centro-x="0.78" :centro-y="0.46" :ext-x="0.18" :ext-y="0.3" :opacidad="0.6" />
 <Aro nombre="arg" :x="86" :y="26" :tam="320" inverso :ondas="4" :opacidad="0.4" />
 
-# El MUAC: múltiples canales, una forma de atender a la gente
+# MUAC — Modelo Único de Atención Ciudadana
 
-Avances, ruta crítica de insumos y lo que se requiere para arrancar
+Avances, ruta crítica de insumos y lo que se requiere para iniciar
 
 <!--
 PORTADA
@@ -30,23 +29,6 @@ presentación de proyecto.
 
 Regla de oro del boceto: breve, claro y transmisible. Si alguien ajeno al
 tema no lo puede contar después, la lámina falló.
--->
-
----
-layout: seccion
-ordinal: "01"
----
-
-<RedWebGL :nodos="8" :centro-x="0.78" :centro-y="0.5" :ext-x="0.17" :ext-y="0.3" :opacidad="0.32" :semilla="1.4" />
-<Aro nombre="arg" :x="72" :y="46" :tam="420" :ondas="4" :opacidad="0.24" />
-
-# ¿Qué es el MUAC?
-
-<!--
-BLOQUE 1 (minuto 0)
-
-Objetivo: que quede una sola frase en la cabeza y que se disipe la confusión
-con el CASP.
 -->
 
 ---
@@ -65,6 +47,10 @@ Mismos pasos, mismo trato y misma calidad en cualquier ventanilla.
 
 <!--
 BLOQUE 1 — LA FRASE (minuto 1)
+
+Abre el bloque de viva voz —ya no hay lámina separadora—: «¿Qué es el MUAC?».
+Objetivo del bloque: que quede una sola frase en la cabeza y que se disipe la
+confusión con el CASP.
 
 Esta es la lámina que se tiene que repetir hacia afuera. Dila y calla tres
 segundos.
@@ -117,12 +103,10 @@ titulo: Canales de atención
   :canales="[
     { nombre: 'CASP — Pachuca', pie: 'El centro: el «dónde». Canal insignia, con Ventanilla Digital, donde el modelo ya se probó en campo.', insignia: true },
     { nombre: 'Ventanillas de las dependencias', pie: 'El mismo estándar aplicado en cada ventanilla del estado.' },
-    { nombre: 'Canales digitales', pie: 'RUTS y trámites en línea.', pendiente: true },
-    { nombre: 'Atención en territorio', pie: 'Brigadas y Servidores del Pueblo.', pendiente: true },
+    { nombre: 'Canales digitales', pie: 'RUTS, trámites en línea y chatbot en RUTS y WhatsApp.', pendiente: true },
+    { nombre: 'Alcance regional', pendiente: true },
   ]"
 />
-
-**En una línea:** el MUAC es el modelo; el CASP, uno de sus canales de atención.
 
 </div>
 
@@ -135,6 +119,10 @@ señala el nodo y luego el CASP.
 Di: «MUAC es el cómo. CASP es el dónde. El CASP es el canal insignia porque
 ahí ya lo probamos en campo.»
 
+El remate «el MUAC es el modelo; el CASP, uno de sus canales» ya no está
+escrito en la lámina: va de viva voz. Es la misma frase con la que cierra el
+deck, así que dila igual las dos veces.
+
 OJO — los dos canales con trazo discontinuo están sin confirmar en el boceto.
 Si no se validan antes de la sesión, se quitan: con dos canales el argumento
 se sostiene igual. No improvises un inventario de canales frente al
@@ -142,27 +130,8 @@ Gobernador.
 -->
 
 ---
-layout: seccion
-ordinal: "02"
----
-
-<RedWebGL :nodos="8" :centro-x="0.78" :centro-y="0.5" :ext-x="0.17" :ext-y="0.3" :opacidad="0.32" :semilla="3.1" />
-<Aro nombre="arg" :x="72" :y="46" :tam="420" :ondas="4" :opacidad="0.24" />
-
-# Antecedentes y estado actual
-
-<p class="bajada">¿Qué hemos hecho y qué falta por hacer?</p>
-
-<!--
-BLOQUE 2 (minuto 4)
-
-Objetivo: que entienda que no se está pidiendo autorización para empezar a
-pensar, sino para ejecutar algo ya diseñado y probado.
--->
-
----
 layout: contenido
-titulo: Lo que ya hicimos
+titulo: Antecedentes
 ---
 
 <Aro nombre="arg" :x="8" :y="22" :tam="240" :ondas="3" :opacidad="0.14" />
@@ -174,7 +143,7 @@ titulo: Lo que ya hicimos
     { anio: 'Ago 2026', titulo: 'Prueba piloto en campo', pie: '5 sedes, 82 recorridos y 79 entrevistas. Es la línea base real de cómo se atiende hoy.' },
     { anio: 'Sep 2026', titulo: 'Estudio comparativo', pie: 'CIS Puebla, Pabellón Ciudadano (Nuevo León) y el propio CASP.' },
     { anio: 'Sep–Oct 2026', titulo: 'Selección de trámites', pie: 'Del top de derechos estatales a 30 candidatos, luego 20, y 10 de estudio por diversidad de recorridos.' },
-    { anio: 'Oct 2026', titulo: 'Diagnóstico inicial', pie: '7 hallazgos del piloto y 9 recomendaciones. Base consultable de 409 trámites del CASP.' },
+    { anio: 'Oct 2026', titulo: 'Diagnóstico inicial', pie: '7 hallazgos del piloto y 9 recomendaciones. Base consultable del Anexo A: 385 trámites.' },
     { anio: '30 nov 2026', titulo: 'Plan de acción', pie: 'Definido para escuchar a ciudadanía y a expertos de las dependencias antes de arrancar el modelo.' },
   ]"
 />
@@ -182,7 +151,11 @@ titulo: Lo que ya hicimos
 </div>
 
 <!--
-BLOQUE 2 — LÍNEA DE TIEMPO (minuto 5)
+BLOQUE 2 — LÍNEA DE TIEMPO (minuto 4)
+
+Abre el bloque de viva voz: «Antecedentes y estado actual: qué hemos hecho y
+qué falta.» Objetivo: que entienda que no se pide autorización para empezar a
+pensar, sino para ejecutar algo ya diseñado y probado.
 
 Cuatro meses de trabajo en cinco hitos. No los leas uno por uno: señala el
 primero y el último.
@@ -193,77 +166,81 @@ demás.»
 
 Las cifras son del piloto propio: si pregunta de dónde salen, la respuesta es
 «recorrimos nosotros las sedes», no «nos lo reportaron».
+
+La base del Anexo A son 385 trámites. Es la única cifra que se usa en todo el
+deck: el 409 anterior salió de un corte viejo y ya no se menciona.
 -->
 
 ---
 layout: contenido
-titulo: Qué tenemos y qué falta
+titulo: Trámites en proceso de ratificación
 ---
 
-<Aro nombre="arg" :x="94" :y="80" :tam="300" :ondas="3" :opacidad="0.16" />
+<Aro nombre="arg" :x="96" :y="12" :tam="220" :ondas="3" :opacidad="0.12" />
 
 <div class="medio">
 
-<div class="balance">
+<div class="tramites">
 
-<div>
+<TablaTramites
+  :filas="[
+    { nombre: 'Movilidad y Transporte', propuestos: 4, ratificados: 4 },
+    { nombre: 'Seguridad Pública', propuestos: 1, ratificados: 1 },
+    { nombre: 'Infraestructura Pública y Desarrollo Urbano Sostenible', propuestos: 36, ratificados: 27 },
+    { nombre: 'Medio Ambiente y Recursos Naturales', propuestos: 7, ratificados: 4 },
+    { nombre: 'Contraloría', propuestos: 2, ratificados: 1 },
+    { nombre: 'Cultura', propuestos: 7, ratificados: 3 },
+    { nombre: 'Bienestar e Inclusión Social', propuestos: 12, ratificados: 4 },
+    { nombre: 'Hacienda', propuestos: 37, ratificados: 9 },
+    { nombre: 'Trabajo y Previsión Social', propuestos: 6, ratificados: 1 },
+    { nombre: 'Gobierno', propuestos: 68, ratificados: 10 },
+    { nombre: 'Educación Pública', propuestos: 173, ratificados: 9 },
+    { nombre: 'Agricultura y Desarrollo Rural', propuestos: 22, ratificados: 0, nota: 'Sin contestar' },
+    { nombre: 'Procuraduría General de Justicia', propuestos: 5, ratificados: 0, nota: 'Sin contestar' },
+    { nombre: 'Desarrollo Económico', propuestos: 4, ratificados: 0, nota: 'Sin contestar' },
+    { nombre: 'Salud', propuestos: 1, ratificados: 0, nota: 'Justificó' },
+  ]"
+/>
 
-### Activos listos
+<aside class="tramites__lado">
 
-<ul class="golpes">
-  <li>Evidencia de campo del piloto<span>7 hallazgos con sus 9 recomendaciones</span></li>
-  <li>Trámites priorizados<span>y base consultable de 409 trámites del CASP</span></li>
-  <li>Referentes estudiados e instrumentos de levantamiento<span>listos para aplicarse</span></li>
-</ul>
+<p class="tramites__cifra"><strong>73</strong><span>de 385 trámites ratificados</span></p>
 
-</div>
+<p class="tramites__cifra tramites__cifra--alerta"><strong>4</strong><span>dependencias en ceros</span></p>
 
-<div>
+<CodigoQR
+  url="https://drive.google.com/drive/folders/1YrziWp0zfhMalH666AOXFtMawXe6MNqq?usp=sharing"
+  :lado="190"
+  pie="Base completa del Anexo A"
+/>
 
-### Para poder arrancar
-
-<ul class="golpes golpes--pide">
-  <li>Autorización para ejecutar la ruta de insumos<span>con el debido apoyo institucional</span></li>
-  <li>Meta, fecha límite y periodo de captura del <strong>Levantamiento Estadístico de Atención en Trámites (LEAT)</strong><span>propuesta: enero – marzo de 2027</span></li>
-  <li>Ejecutar grupos focales, LEAT y consulta digital<span>el LEAT, reprogramado a inicios de 2027</span></li>
-</ul>
-
-</div>
+</aside>
 
 </div>
 
 </div>
 
 <!--
-BLOQUE 2 — EL BALANCE (minuto 6)
+BLOQUE 2 — LA TABLA (minuto 5)
 
-La columna izquierda es para que no se lea como un proyecto en blanco. La
-derecha es la razón de la sesión.
+Esta lámina existe para cerrar la discrepancia de cifras. Dilo de frente antes
+de que lo pregunten: «La lista base es el Anexo A: 385 trámites. El 409 que
+circuló era un corte anterior del CASP.»
 
-Carga el peso en el primer renglón de la derecha: «Lo único que depende de
-usted hoy es la autorización. El resto ya lo tenemos o lo ejecutamos
-nosotros.»
+El dato duro es uno solo: **de 385 trámites, solo 73 están ratificados por las
+dependencias.** Un 19 por ciento. No leas la tabla.
 
-La sigla va desarrollada en la lámina. Léela completa la primera vez y de ahí
-en adelante di solo LEAT.
--->
+Luego señala el bloque rojo: Agricultura, Procuraduría, Desarrollo Económico y
+Salud. Tres no han contestado y una justificó. Ahí es donde pega la petición
+del bloque 4: sin instrucción transversal, esos renglones no se mueven.
 
----
-layout: seccion
-ordinal: "03"
----
+Educación Pública es el volumen: 173 trámites con 9 ratificados. Si pregunta
+por dónde empezar, es por ahí.
 
-<RedWebGL :nodos="8" :centro-x="0.78" :centro-y="0.5" :ext-x="0.17" :ext-y="0.3" :opacidad="0.32" :semilla="4.5" />
-<Aro nombre="arg" :x="72" :y="46" :tam="420" :ondas="4" :opacidad="0.24" />
+El QR lleva a la base completa en Drive. Dilo y sigue: no te detengas a que lo
+escaneen.
 
-# Plan de trabajo
-
-<p class="bajada">Cuatro mecanismos de escucha y análisis antes de iniciar el modelo.</p>
-
-<!--
-BLOQUE 3 (minuto 7)
-
-Objetivo: que vea que la ruta ya está calendarizada y que arranca esta semana.
+Corte: reporte RUTS del 2 de diciembre de 2026 y cuestionario CASP.
 -->
 
 ---
@@ -290,7 +267,11 @@ titulo: Ruta crítica de insumos
 </div>
 
 <!--
-BLOQUE 3 — CRONOGRAMA (minuto 8)
+BLOQUE 3 — CRONOGRAMA (minuto 6)
+
+Abre el bloque de viva voz: «Plan de trabajo: cuatro mecanismos de escucha y
+análisis antes de iniciar el modelo.» Objetivo: que vea que la ruta ya está
+calendarizada y que arranca esta semana.
 
 La marca de «hoy» hace el trabajo: el estudio comparativo ya arrancó.
 
@@ -301,82 +282,6 @@ autorización porque entra a las dependencias.»
 La barra rayada es el levantamiento: fechas por confirmar. Si ya se
 confirmaron antes de la sesión, quita `pendiente: true` y deja la barra sólida
 — proyectar una barra rayada que ya está cerrada resta credibilidad.
--->
-
----
-layout: contenido
-titulo: Resultados esperados
----
-
-<Aro nombre="arg" :x="90" :y="16" :tam="260" :ondas="3" :opacidad="0.16" />
-
-<div class="medio">
-
-<Tarjetas>
-
-<Tarjeta n="01">
-
-**Perfil del centro de atención** — una ficha por centro: canales, protocolos, fortalezas, áreas de oportunidad, antigüedad, alcance y cobertura.
-
-_Del estudio comparativo._
-
-</Tarjeta>
-
-<Tarjeta n="02">
-
-**Base de datos de comportamiento** por tipo de usuario, con tendencias e indicadores.
-
-_Del levantamiento._
-
-</Tarjeta>
-
-<Tarjeta n="03">
-
-**Estudio de percepción ciudadana.**
-
-_Del levantamiento más la consulta digital._
-
-</Tarjeta>
-
-<Tarjeta n="04">
-
-**Lineamientos de buenas prácticas** en accesibilidad y atención.
-
-_De los grupos focales._
-
-</Tarjeta>
-
-</Tarjetas>
-
-Cuatro insumos. Con ellos se diseña el modelo; sin ellos, se improvisa.
-
-</div>
-
-<!--
-BLOQUE 3 — ENTREGABLES (minuto 9)
-
-Esta lámina responde la pregunta «¿y para qué sirve escuchar tres meses?».
-
-No leas las cuatro tarjetas. Señala la 03: el estudio de percepción ciudadana
-es el único entregable que sale de dos mecanismos a la vez, y es el que se
-puede comunicar hacia afuera.
--->
-
----
-layout: seccion
-ordinal: "04"
----
-
-<RedWebGL :nodos="9" :centro-x="0.78" :centro-y="0.5" :ext-x="0.17" :ext-y="0.3" :opacidad="0.32" :semilla="5.9" />
-<Aro nombre="arg" :x="72" :y="46" :tam="420" :ondas="4" :opacidad="0.24" />
-
-# Quién participa y cómo nos ayuda
-
-<!--
-BLOQUE 4 (minuto 10)
-
-Objetivo: que vea que la gobernanza está resuelta y que los especialistas ya
-están identificados por sector.
 -->
 
 ---
@@ -409,7 +314,11 @@ titulo: Actores relacionados
 </div>
 
 <!--
-BLOQUE 4 — ACTORES (minuto 11)
+BLOQUE 4 — ACTORES (minuto 7)
+
+Abre el bloque de viva voz: «Quién participa y cómo nos ayuda.» Objetivo: que
+vea que la gobernanza está resuelta y que los especialistas ya están
+identificados por sector.
 
 Cómo contarlo, literal del boceto: «Tres actores mandan y ejecutan —Oficialía
 Mayor, Atención al Pueblo y COEMERE—. El resto son especialistas que aseguran
@@ -426,7 +335,6 @@ está sin confirmar en el boceto. Confírmalo antes de la sesión o quítalos.
 layout: declaracion
 fondo: guinda
 inverso: true
-pie: Lo demás ya está hecho o lo ejecuta la COEMERE.
 ---
 
 <RedWebGL inverso :nodos="9" :centro-x="0.76" :centro-y="0.48" :ext-x="0.18" :ext-y="0.32" :opacidad="0.5" :semilla="7.2" :velocidad="1.3" />
@@ -436,17 +344,26 @@ Siguientes pasos
 
 > **1 · Autorizar la ejecución de la ruta de insumos**, con apoyo institucional, para que las dependencias reciban la instrucción de participar.
 
-> **2 · Cerrar meta, fecha límite y periodo de captura** del levantamiento: propuesta de enero a marzo de 2027.
+> **2 · Desarrollo de la plataforma** para asignación de citas.
+
+> **3 · Capacitación y certificación** del personal de ventanilla (UNIDEH / CENTRO).
 
 <!--
-CIERRE DEL ARGUMENTO (minuto 12)
+CIERRE DEL ARGUMENTO (minuto 8)
 
 Esta es la lámina de la decisión. Llega aquí con tiempo de sobra y no la
 pases rápido.
 
-Dos peticiones, ninguna presupuestal:
-1. La instrucción transversal para que las dependencias participen.
-2. El visto bueno a la ventana de enero–marzo para el levantamiento.
+Una sola petición, no presupuestal: la instrucción transversal para que las
+dependencias participen. Carga ahí todo el peso y calla.
+
+Los puntos 2 y 3 no piden autorización hoy: son los dos frentes que la COEMERE
+ya tiene en la mira para que el modelo aterrice —la plataforma de citas y la
+certificación del personal de ventanilla con UNIDEH y CENTRO—. Menciónalos al
+final, en una frase, y no abras el tema de costos.
+
+Si pregunta por las fechas del levantamiento, la respuesta va de viva voz:
+propuesta de enero a marzo de 2027, por confirmar. Ya no está en lámina.
 
 Si la respuesta es sí, lo que sigue es el oficio de instrucción. Tenlo
 redactado antes de entrar a la sala.
@@ -455,7 +372,7 @@ redactado antes de entrar a la sala.
 ---
 layout: cierre
 contacto: Dirección de Gestión Tecnológica · COEMERE
-leyenda: Documento de trabajo. Las cifras provienen de la prueba piloto y del diagnóstico inicial del MUAC, con corte al 30 de noviembre de 2026.
+leyenda: Documento de trabajo. Las cifras provienen de la prueba piloto y del diagnóstico inicial del MUAC. El avance de ratificación del Anexo A —385 trámites— es del reporte RUTS y del cuestionario CASP con corte al 2 de diciembre de 2026.
 ---
 
 <RedWebGL inverso :nodos="9" :centro-x="0.74" :centro-y="0.5" :ext-x="0.19" :ext-y="0.33" :opacidad="0.55" :semilla="8.8" />

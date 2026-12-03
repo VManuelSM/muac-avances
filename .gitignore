@@ -8,6 +8,9 @@ export/
 .slidev/
 components.d.ts
 
+# Caché del hook de diseño: se regenera. La configuración sí se versiona.
+.impeccable/hook.cache.json
+
 .DS_Store
 *.log
 .env

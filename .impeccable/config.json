@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-03T17:02:17.088Z",
+        "reason": "El borde izquierdo de 3px es el recurso propio del deck, no un default: .golpes li y .golpes--pide li ya lo usan en todas las láminas de lista (style.css:126 y :163). Las cifras de la lámina 6 lo repiten para leerse como parte del mismo sistema."
+      }
+    ]
+  }
+}
