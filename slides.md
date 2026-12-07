@@ -35,7 +35,6 @@ tema no lo puede contar después, la lámina falló.
 layout: declaracion
 fondo: guinda
 inverso: true
-pie: MUAC — Modelo Único de Atención Ciudadana. Estándar aplicable a todo el gobierno del estado.
 ---
 
 <RedWebGL inverso :nodos="9" :centro-x="0.76" :centro-y="0.5" :ext-x="0.18" :ext-y="0.32" :opacidad="0.5" :semilla="2.6" />
@@ -103,7 +102,7 @@ titulo: Canales de atención
   :canales="[
     { nombre: 'CASP — Pachuca', pie: 'El centro: el «dónde». Canal insignia, con Ventanilla Digital, donde el modelo ya se probó en campo.', insignia: true },
     { nombre: 'Ventanillas de las dependencias', pie: 'El mismo estándar aplicado en cada ventanilla del estado.' },
-    { nombre: 'Canales digitales', pie: 'RUTS, trámites en línea y chatbot en RUTS y WhatsApp.', pendiente: true },
+    { nombre: 'Canales digitales', pie: 'RUTS, Protesta Ciudadana y chatbot en RUTS y WhatsApp.', pendiente: true },
     { nombre: 'Alcance regional', pendiente: true },
   ]"
 />
@@ -342,11 +341,13 @@ inverso: true
 
 Siguientes pasos
 
-> **1 · Autorizar la ejecución de la ruta de insumos**, con apoyo institucional, para que las dependencias reciban la instrucción de participar.
+> **1 · Culminar el proceso de ratificación de los trámites** a brindar en el CASP por parte de las dependencias.
 
-> **2 · Desarrollo de la plataforma** para asignación de citas.
+> **2 · Autorizar la ejecución de la ruta de insumos**, con apoyo institucional, para que las dependencias reciban la instrucción de participar.
 
-> **3 · Capacitación y certificación** del personal de ventanilla (UNIDEH / CENTRO).
+> **3 · Desarrollo de la plataforma** para asignación de citas.
+
+> **4 · Capacitación y certificación** del personal de ventanilla (UNIDEH / CENTRO) con la validación de la **Oficialía Mayor**.
 
 <!--
 CIERRE DEL ARGUMENTO (minuto 8)
