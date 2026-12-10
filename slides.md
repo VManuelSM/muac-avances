@@ -4,6 +4,14 @@ title: MUAC — avances y ruta crítica de insumos
 dependencia: COEMERE · Agencia de Transformación Digital
 layout: portada
 fecha: Diciembre de 2026
+# Miniatura al compartir el enlace. `ogImage` tiene que ser absoluta: WhatsApp
+# y Slack no resuelven rutas relativas, y una ruta relativa deja la tarjeta
+# sin imagen.
+seoMeta:
+  ogTitle: MUAC — Modelo Único de Atención Ciudadana
+  ogDescription: Avances, ruta crítica de insumos y lo que se requiere para iniciar. COEMERE · Agencia de Transformación Digital.
+  ogImage: https://vmanuelsm.github.io/muac-avances/og.png
+  twitterCard: summary_large_image
 transition: view-transition
 drawings:
   persist: false
@@ -44,43 +52,38 @@ Mismos pasos, mismo trato y misma calidad en cualquier ventanilla.
 
 > El MUAC será el estándar con el que **todo el gobierno de Hidalgo** atenderá a las personas.
 
-<!--
-BLOQUE 1 — LA FRASE (minuto 1)
-
-Abre el bloque de viva voz —ya no hay lámina separadora—: «¿Qué es el MUAC?».
-Objetivo del bloque: que quede una sola frase en la cabeza y que se disipe la
-confusión con el CASP.
-
-Esta es la lámina que se tiene que repetir hacia afuera. Dila y calla tres
-segundos.
-
-Si solo escucha una frase de toda la sesión, que sea esta.
--->
-
----
-layout: contenido
-titulo: A qué responde
----
-
-<RedWebGL :nodos="6" :centro-x="0.86" :centro-y="0.74" :ext-x="0.11" :ext-y="0.18" :opacidad="0.26" :semilla="0.8" />
-<Aro nombre="arg" :x="10" :y="78" :tam="300" :ondas="3" :opacidad="0.18" />
-
-<div class="medio">
-
-<ul class="golpes">
-  <li>Hoy <strong>cada dependencia atiende distinto</strong>: filas, requisitos y tiempos diferentes.</li>
-  <li>La persona <strong>no sabe qué esperar</strong> y repite vueltas.</li>
-  <li>El MUAC pone orden: define <strong>el «cómo» se atiende</strong>, igual para todos.</li>
-</ul>
-
-No es un edificio ni un sistema. Es la regla de atención.
-
+<div class="tarjetas-golpe">
+  <article>
+    <p class="tarjetas-golpe__eti">Hoy</p>
+    <p class="tarjetas-golpe__t">Cada dependencia atiende distinto</p>
+    <p class="tarjetas-golpe__p">Filas, requisitos y tiempos diferentes en cada ventanilla.</p>
+  </article>
+  <article>
+    <p class="tarjetas-golpe__eti">La persona</p>
+    <p class="tarjetas-golpe__t">No sabe qué esperar</p>
+    <p class="tarjetas-golpe__p">Y repite vueltas para un mismo trámite.</p>
+  </article>
+  <article class="tarjetas-golpe--clave">
+    <p class="tarjetas-golpe__eti">El MUAC</p>
+    <p class="tarjetas-golpe__t">Pone orden</p>
+    <p class="tarjetas-golpe__p">Define el «cómo» se atiende, igual para todos. No es un edificio ni un sistema: es la regla de atención.</p>
+  </article>
 </div>
 
 <!--
-BLOQUE 1 — EL PROBLEMA (minuto 2)
+BLOQUE 1 — LA FRASE Y EL PROBLEMA (minutos 1–2)
 
-Tres golpes, ni uno más. El tercero es el que convierte la queja en propuesta.
+Abre el bloque de viva voz —ya no hay lámina separadora—: «¿Qué es el MUAC?».
+Objetivo del bloque: que quede una sola frase en la cabeza, que se vea a qué
+responde y que se disipe la confusión con el CASP.
+
+La frase es lo que se tiene que repetir hacia afuera. Dila y calla tres
+segundos antes de bajar a las tarjetas.
+
+Si solo escucha una frase de toda la sesión, que sea esa.
+
+Las tres tarjetas son tres golpes, ni uno más. La tercera es la que convierte
+la queja en propuesta: señálala, no leas las otras dos.
 
 Si pregunta por ejemplos concretos de vueltas repetidas, ahí entra la
 evidencia del piloto: 82 recorridos y 79 entrevistas en 5 sedes. Lo dices, no
@@ -103,7 +106,7 @@ titulo: Canales de atención
     { nombre: 'CASP — Pachuca', pie: 'El centro: el «dónde». Canal insignia, con Ventanilla Digital, donde el modelo ya se probó en campo.', insignia: true },
     { nombre: 'Ventanillas de las dependencias', pie: 'El mismo estándar aplicado en cada ventanilla del estado.' },
     { nombre: 'Canales digitales', pie: 'RUTS, Protesta Ciudadana y chatbot en RUTS y WhatsApp.', pendiente: true },
-    { nombre: 'Alcance regional', pendiente: true },
+    { nombre: 'Escalabilidad regional', pendiente: true },
   ]"
 />
 
@@ -130,48 +133,6 @@ Gobernador.
 
 ---
 layout: contenido
-titulo: Antecedentes
----
-
-<Aro nombre="arg" :x="8" :y="22" :tam="240" :ondas="3" :opacidad="0.14" />
-
-<div class="medio">
-
-<Trayectoria
-  :hitos="[
-    { anio: 'Ago 2026', titulo: 'Prueba piloto en campo', pie: '5 sedes, 82 recorridos y 79 entrevistas. Es la línea base real de cómo se atiende hoy.' },
-    { anio: 'Sep 2026', titulo: 'Estudio comparativo', pie: 'CIS Puebla, Pabellón Ciudadano (Nuevo León) y el propio CASP.' },
-    { anio: 'Sep–Oct 2026', titulo: 'Selección de trámites', pie: 'Del top de derechos estatales a 30 candidatos, luego 20, y 10 de estudio por diversidad de recorridos.' },
-    { anio: 'Oct 2026', titulo: 'Diagnóstico inicial', pie: '7 hallazgos del piloto y 9 recomendaciones. Base consultable del Anexo A: 385 trámites.' },
-    { anio: '30 nov 2026', titulo: 'Plan de acción', pie: 'Definido para escuchar a ciudadanía y a expertos de las dependencias antes de arrancar el modelo.' },
-  ]"
-/>
-
-</div>
-
-<!--
-BLOQUE 2 — LÍNEA DE TIEMPO (minuto 4)
-
-Abre el bloque de viva voz: «Antecedentes y estado actual: qué hemos hecho y
-qué falta.» Objetivo: que entienda que no se pide autorización para empezar a
-pensar, sino para ejecutar algo ya diseñado y probado.
-
-Cuatro meses de trabajo en cinco hitos. No los leas uno por uno: señala el
-primero y el último.
-
-Di: «En agosto medimos cómo se atiende hoy. En noviembre quedó definida la
-ruta para escuchar antes de diseñar. Entre esos dos puntos está todo lo
-demás.»
-
-Las cifras son del piloto propio: si pregunta de dónde salen, la respuesta es
-«recorrimos nosotros las sedes», no «nos lo reportaron».
-
-La base del Anexo A son 385 trámites. Es la única cifra que se usa en todo el
-deck: el 409 anterior salió de un corte viejo y ya no se menciona.
--->
-
----
-layout: contenido
 titulo: Trámites en proceso de ratificación
 ---
 
@@ -193,19 +154,19 @@ titulo: Trámites en proceso de ratificación
     { nombre: 'Hacienda', propuestos: 37, ratificados: 9 },
     { nombre: 'Trabajo y Previsión Social', propuestos: 6, ratificados: 1 },
     { nombre: 'Gobierno', propuestos: 68, ratificados: 10 },
-    { nombre: 'Educación Pública', propuestos: 173, ratificados: 9 },
-    { nombre: 'Agricultura y Desarrollo Rural', propuestos: 22, ratificados: 0, nota: 'Sin contestar' },
-    { nombre: 'Procuraduría General de Justicia', propuestos: 5, ratificados: 0, nota: 'Sin contestar' },
-    { nombre: 'Desarrollo Económico', propuestos: 4, ratificados: 0, nota: 'Sin contestar' },
+    { nombre: 'Educación Pública', propuestos: 173, ratificados: 9, nota: 'Justificó' },
+    { nombre: 'Agricultura y Desarrollo Rural', propuestos: 22, ratificados: 0 },
+    { nombre: 'Procuraduría General de Justicia', propuestos: 5, ratificados: 0 },
+    { nombre: 'Desarrollo Económico', propuestos: 4, ratificados: 0 },
     { nombre: 'Salud', propuestos: 1, ratificados: 0, nota: 'Justificó' },
   ]"
 />
 
 <aside class="tramites__lado">
 
-<p class="tramites__cifra"><strong>73</strong><span>de 385 trámites ratificados</span></p>
+<p class="tramites__cifra"><strong>180</strong><span>de 385 trámites ratificados</span></p>
 
-<p class="tramites__cifra tramites__cifra--alerta"><strong>4</strong><span>dependencias en ceros</span></p>
+<p class="tramites__cifra tramites__cifra--alerta"><strong>2</strong><span>dependencias justificadas</span></p>
 
 <CodigoQR
   url="https://drive.google.com/drive/folders/1YrziWp0zfhMalH666AOXFtMawXe6MNqq?usp=sharing"
@@ -229,7 +190,7 @@ circuló era un corte anterior del CASP.»
 El dato duro es uno solo: **de 385 trámites, solo 73 están ratificados por las
 dependencias.** Un 19 por ciento. No leas la tabla.
 
-Luego señala el bloque rojo: Agricultura, Procuraduría, Desarrollo Económico y
+Luego señala el bloque en ceros: Agricultura, Procuraduría, Desarrollo Económico y
 Salud. Tres no han contestado y una justificó. Ahí es donde pega la petición
 del bloque 4: sin instrucción transversal, esos renglones no se mueven.
 
@@ -244,21 +205,28 @@ Corte: reporte RUTS del 2 de diciembre de 2026 y cuestionario CASP.
 
 ---
 layout: contenido
-titulo: Ruta crítica de insumos
+titulo: Antecedentes y ruta crítica de insumos
 ---
 
 <Aro nombre="arg" :x="6" :y="84" :tam="240" :ondas="3" :opacidad="0.14" />
 
 <div class="medio">
 
+<!-- Sin `hoy`: la marca toma la fecha real del equipo que proyecta, y el
+     estudio comparativo —que no tiene cierre— crece hasta ella. -->
 <Cronograma
-  hoy="2026-12-02"
-  desde="2026-12-01"
+  desde="2026-08-01"
   hasta="2027-03-20"
   :barras="[
-    { nombre: 'Estudio comparativo', desde: '2026-12-01', hasta: '2026-12-09', nota: 'CIS Puebla · Locatel / Baja California · Pabellón Ciudadano · visita al CASP', foco: true },
-    { nombre: 'Consulta digital', desde: '2026-12-07', hasta: '2027-01-11', nota: 'Ciudadanía en línea: dentro del RUTS y por redes sociales' },
-    { nombre: 'Grupos focales', desde: '2026-12-10', hasta: '2026-12-10', nota: 'Expertos de accesibilidad y buena atención · sede COEMERE' },
+    { nombre: 'Prueba piloto en campo', desde: '2026-08-01', hasta: '2026-08-31', hecho: true, nota: '5 sedes · 82 recorridos · 79 entrevistas' },
+    { nombre: 'Estudio comparativo', nota: 'CIS Puebla · Locatel · visita al CASP', tramos: [
+      { desde: '2026-09-01', hasta: '2026-09-30', hecho: true },
+      { desde: '2026-12-01'},
+    ] },
+    { nombre: 'Selección de trámites', desde: '2026-09-07', hasta: '2026-10-23', hecho: true, nota: 'Preselección de trámites bajo criterios de viabilidad' },
+    { nombre: 'Diagnóstico inicial', desde: '2026-10-01', hasta: '2026-10-31', hecho: true, nota: '7 hallazgos y 9 recomendaciones' },
+    { nombre: 'Grupos focales', desde: '2026-12-15', hasta: '2026-12-23', nota: 'Expertos de accesibilidad y buena atención · sede COEMERE' },
+    { nombre: 'Consulta digital', desde: '2027-01-04', hasta: '2027-02-04', nota: 'Ciudadanía en línea: dentro del RUTS y por redes sociales' },
     { nombre: 'Levantamiento estadístico', desde: '2027-01-18', hasta: '2027-03-12', nota: 'En campo, vía los enlaces de las dependencias · fechas por confirmar', pendiente: true },
   ]"
 />
@@ -266,17 +234,28 @@ titulo: Ruta crítica de insumos
 </div>
 
 <!--
-BLOQUE 3 — CRONOGRAMA (minuto 6)
+BLOQUE 2–3 — LÍNEA DE TIEMPO Y CRONOGRAMA (minutos 4 y 6)
 
-Abre el bloque de viva voz: «Plan de trabajo: cuatro mecanismos de escucha y
-análisis antes de iniciar el modelo.» Objetivo: que vea que la ruta ya está
-calendarizada y que arranca esta semana.
+Una sola lámina para lo hecho y lo que viene. Ábrela de viva voz: «Esto es lo
+que llevamos y esto es lo que sigue, en el mismo calendario.» Objetivo: que
+entienda que no se pide autorización para empezar a pensar, sino para
+ejecutar algo ya diseñado y probado.
 
-La marca de «hoy» hace el trabajo: el estudio comparativo ya arrancó.
+Las barras grises son antecedentes: cuatro meses de trabajo, de agosto a
+noviembre. No las leas una por una. Di: «En agosto medimos cómo se atiende
+hoy. En noviembre quedó definida la ruta para escuchar antes de diseñar.»
 
-Di: «El primero ya está corriendo. El segundo abre esta semana. El tercero es
-una sola jornada. Y el cuarto, el levantamiento, es el que pide la
-autorización porque entra a las dependencias.»
+Las cifras son del piloto propio: si pregunta de dónde salen, la respuesta es
+«recorrimos nosotros las sedes», no «nos lo reportaron». La base del Anexo A
+son 385 trámites; el 409 anterior salió de un corte viejo y ya no se menciona.
+
+La marca de «hoy» hace la bisagra: a su derecha está la ruta. El estudio
+comparativo es el mismo renglón de septiembre, ahora retomado — por eso tiene
+dos tramos.
+
+Di: «El comparativo ya está corriendo. La consulta digital abre esta semana.
+Los grupos focales son una sola jornada. Y el levantamiento es el que pide la
+autorización, porque entra a las dependencias.»
 
 La barra rayada es el levantamiento: fechas por confirmar. Si ya se
 confirmaron antes de la sesión, quita `pendiente: true` y deja la barra sólida
@@ -305,7 +284,7 @@ titulo: Actores relacionados
     { nombre: 'BIENESTAR / DIF — Servidores del Pueblo', aporta: 'Atención directa en territorio.' },
     { nombre: 'SIPINNA', aporta: 'Protocolos de atención segura a niñas, niños y adolescentes.' },
     { nombre: 'IHM', aporta: 'Protocolos con perspectiva de género.' },
-    { nombre: 'CRAC — Hacienda', aporta: 'Datos de trámites y priorización por volumen.', pendiente: true },
+    { nombre: 'CRAC — Hacienda', aporta: 'Datos de trámites y priorización por volumen. Coordinación para análisis costo - beneficio', pendiente: true },
     { nombre: 'USES', aporta: 'Buenas prácticas de atención masiva.', pendiente: true },
   ]"
 />
@@ -343,7 +322,7 @@ Siguientes pasos
 
 > **1 · Culminar el proceso de ratificación de los trámites** a brindar en el CASP por parte de las dependencias.
 
-> **2 · Autorizar la ejecución de la ruta de insumos**, con apoyo institucional, para que las dependencias reciban la instrucción de participar.
+> 2 · Ejecutar **mesas de trabajo** interinstitucionales para identificación de estrategias y protocolos de **atención**.
 
 > **3 · Desarrollo de la plataforma** para asignación de citas.
 
@@ -368,23 +347,4 @@ propuesta de enero a marzo de 2027, por confirmar. Ya no está en lámina.
 
 Si la respuesta es sí, lo que sigue es el oficio de instrucción. Tenlo
 redactado antes de entrar a la sala.
--->
-
----
-layout: cierre
-contacto: Dirección de Gestión Tecnológica · COEMERE
-leyenda: Documento de trabajo. Las cifras provienen de la prueba piloto y del diagnóstico inicial del MUAC. El avance de ratificación del Anexo A —385 trámites— es del reporte RUTS y del cuestionario CASP con corte al 2 de diciembre de 2026.
----
-
-<RedWebGL inverso :nodos="9" :centro-x="0.74" :centro-y="0.5" :ext-x="0.19" :ext-y="0.33" :opacidad="0.55" :semilla="8.8" />
-
-# Gracias
-
-El MUAC es el modelo. El CASP, uno de sus canales.
-
-<!--
-CIERRE
-
-Repite la frase de la portada y la distinción del bloque 1. Son las dos cosas
-que tiene que poder repetir él después.
 -->

@@ -143,6 +143,77 @@
    guinda porque ahí es donde está la petición de la sesión. */
 .slidev-layout .golpes--pide li { border-left-color: var(--brand-primary); }
 
+/* ——— Tarjetas sobre la lámina de declaración ———
+   Las tres ideas que la frase resume. Van dentro del mismo golpe, así que no
+   usan <Tarjetas> del tema: aquellas son blancas y sobre guinda se leen como
+   tres recuadros pegados encima de la lámina. Aquí la tarjeta es un velo
+   traslúcido del propio fondo. */
+.slidev-layout .tarjetas-golpe {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: var(--space-8);
+  width: 100%;
+}
+
+.slidev-layout .tarjetas-golpe article {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-lg);
+  border-top: 3px solid rgba(255, 255, 255, 0.3);
+  padding: var(--space-4);
+}
+
+/* La tercera es la que convierte la queja en propuesta: se marca en dorado
+   para que la vista caiga ahí sola. */
+.slidev-layout .tarjetas-golpe .tarjetas-golpe--clave {
+  background: rgba(255, 255, 255, 0.12);
+  border-top-color: var(--brand-secondary);
+}
+
+.slidev-layout .tarjetas-golpe .tarjetas-golpe__eti {
+  color: var(--brand-secondary);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  margin: 0;
+  max-width: none;
+  text-transform: uppercase;
+}
+
+/* Las reglas del golpe principal de <declaracion> alcanzan a todo <p> del
+   cuerpo; estas tres las pisan con el mismo peso y más contexto. */
+.slidev-layout .tarjetas-golpe .tarjetas-golpe__t {
+  color: var(--text-inverse);
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
+  line-height: 1.25;
+  margin: var(--space-2) 0 0;
+  max-width: none;
+}
+
+.slidev-layout .tarjetas-golpe .tarjetas-golpe__p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  line-height: 1.45;
+  margin: var(--space-2) 0 0;
+  max-width: none;
+}
+
+/* Con las tarjetas abajo, la frase ya no puede ocupar media lámina. */
+.slidev-layout .decl__cuerpo:has(.tarjetas-golpe) > p {
+  font-size: 1.95rem;
+  max-width: 26ch;
+}
+
+.slidev-layout .decl__cuerpo:has(.tarjetas-golpe) blockquote {
+  margin-top: var(--space-4);
+}
+
 /* Dos columnas con encabezado propio: activos listos frente a lo que falta. */
 .slidev-layout .balance {
   display: grid;

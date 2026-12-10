@@ -3,8 +3,8 @@
  * Avance de ratificación del Anexo A, dependencia por dependencia.
  *
  * La lámina existe para cerrar la discrepancia de cifras: la lista base es de
- * 385 trámites y de esos solo 73 están ratificados. El renglón en rojo no es
- * decoración — es la lista de a quién hay que ir a buscar.
+ * 385 trámites y de esos solo 73 están ratificados. Los renglones en ceros son
+ * la lista de a quién hay que ir a buscar.
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
@@ -194,21 +194,15 @@ function pct(v: number) {
   to { opacity: 1; transform: none; }
 }
 
-/* Dependencias en ceros: la lámina las tiene que delatar a simple vista.
-   Va con el `:nth-child(even)` repetido porque el zebrado del tema tiene la
-   misma especificidad y, sin esto, se come el rojo de los renglones pares. */
-.tram__tabla tbody tr.tram__fila--cero,
-.tram__tabla tbody tr.tram__fila--cero:nth-child(even) {
-  background-color: var(--surface-alert-bg-error);
-}
-
+/* Dependencias en ceros: se marcan solo con peso tipográfico, sin fondo ni
+   color de alerta. El cero de la columna «Ratificados» ya las delata. */
 .tram__fila--cero th {
-  color: var(--alert-error);
+  color: var(--text-primary);
   font-weight: var(--font-weight-semibold);
 }
 
 .tram__nota {
-  color: var(--alert-error);
+  color: var(--text-muted);
   display: block;
   font-size: 0.82em;
   font-weight: var(--font-weight-regular);
@@ -222,7 +216,7 @@ function pct(v: number) {
 
 .tram__num--ok { color: var(--brand-primary); font-weight: var(--font-weight-semibold); }
 
-.tram__fila--cero .tram__num--ok { color: var(--alert-error); }
+.tram__fila--cero .tram__num--ok { color: var(--text-muted); }
 
 .tram__barra-col {
   align-items: center;
