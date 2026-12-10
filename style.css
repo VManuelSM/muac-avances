@@ -83,20 +83,16 @@
 /* El remate que cierra la lámina necesita aire propio cuando viene detrás de
    un bloque —lista, tabla, tarjetas o gráfico—. Sin esto se pega al último
    renglón y se lee como parte de él en vez de como la conclusión. */
-.slidev-layout .medio > :is(.golpes, table, .hgo-tarjetas, .cro, .act, .can, .tray) + p {
+.slidev-layout .medio > :is(.golpes, table, .hgo-tarjetas, .cro, .act, .can) + p {
   margin-top: var(--space-6);
 }
 
 /* Los gráficos llevan su propio aire arriba y abajo. Se declara en el
    contenedor y no por adyacencia, para que valga igual si quedan al inicio,
    en medio o al final de la lámina. */
-.slidev-layout .medio > :is(.can, .cro, .act, .tray) {
+.slidev-layout .medio > :is(.can, .cro, .act) {
   margin-block: var(--space-5);
 }
-
-/* <Trayectoria> ya trae su propio margen superior para la etiqueta del riel;
-   duplicarlo la empuja fuera de la lámina. */
-.slidev-layout .medio > .tray { margin-top: 0; }
 
 /* Figura a la izquierda, texto a la derecha. La figura manda el ancho de su
    columna; el texto se queda con el resto. */

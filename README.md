@@ -81,13 +81,12 @@ Para actualizar el tema, se vuelve a copiar la carpeta desde el proyecto; no se 
 
 | Componente | Lámina | Qué resuelve |
 | --- | --- | --- |
-| `<RedWebGL>` | portada, declaraciones, cierre | Red animada en WebGL: nodos que se mueven y se enlazan con los que tienen cerca, con paquetes de luz viajando por los enlaces vivos. Es la ciudadanía interactuando, no un adorno genérico |
-| `<Canales>` | 4 | El modelo al centro y sus canales colgando, para que el CASP deje de leerse como sinónimo del MUAC |
-| `<Trayectoria>` | 5 | Línea de tiempo con riel que se dibuja y pulso que lo recorre. Tomado del deck *ponencia 1 UPP* |
-| `<TablaTramites>` | 6 | Trámites propuestos y ratificados por dependencia, con las que están en ceros en rojo y el total como cierre |
-| `<CodigoQR>` | 6 | QR a la base completa en Drive. Saca el detalle de la lámina. Tomado del deck *ponencia 1 UPP* |
-| `<Cronograma>` | 7 | Barras sobre una regla de meses, con marca del día de la sesión |
-| `<Actores>` | 8 | Dos niveles de actores con jerarquía visible |
+| `<RedWebGL>` | portada, declaraciones | Red animada en WebGL: nodos que se mueven y se enlazan con los que tienen cerca, con paquetes de luz viajando por los enlaces vivos. Es la ciudadanía interactuando, no un adorno genérico |
+| `<Canales>` | 3 | El modelo al centro y sus canales colgando, para que el CASP deje de leerse como sinónimo del MUAC |
+| `<TablaTramites>` | 4 | Trámites propuestos y ratificados por dependencia, con las que están en ceros marcadas por peso tipográfico y el total como cierre |
+| `<CodigoQR>` | 4 | QR a la base completa en Drive. Saca el detalle de la lámina. Tomado del deck *ponencia 1 UPP* |
+| `<Cronograma>` | 5 | Antecedentes y ruta en un mismo calendario, sobre una regla de meses con franja de año. La marca de «hoy» toma la fecha real del equipo que proyecta |
+| `<Actores>` | 6 | Dos niveles de actores con jerarquía visible |
 | `<Aro>`, `<FiguraFondo>` | varias | Figuras de fondo del deck *Ética y regulación de IA*. El `<Aro>` viaja entre láminas vía `view-transition-name` |
 
 Todos disparan su animación con `IntersectionObserver` al entrar en pantalla, no al montarse: Slidev mantiene montadas las láminas vecinas y, sin eso, la animación ocurre cuando nadie la ve. Todos respetan `prefers-reduced-motion`.

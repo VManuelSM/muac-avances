@@ -23,7 +23,7 @@ const raiz = ref<HTMLElement>()
 const activo = ref(false)
 let observador: IntersectionObserver | undefined
 
-/** Mismo patrón que <Trayectoria> y <Canales>: se dispara al verse, no al
+/** Mismo patrón que <Cronograma> y <Canales>: se dispara al verse, no al
  *  montarse, porque Slidev mantiene montadas las láminas vecinas. */
 onMounted(() => {
   observador = new IntersectionObserver((entradas) => {
