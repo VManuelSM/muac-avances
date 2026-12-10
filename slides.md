@@ -227,8 +227,8 @@ titulo: Antecedentes y ruta crítica de insumos
   desde="2026-08-01"
   hasta="2027-03-20"
   :barras="[
-    { nombre: 'Prueba piloto en campo', desde: '2026-08-01', hasta: '2026-08-31', hecho: true, nota: '5 sedes · 82 recorridos · 79 entrevistas' },
-    { nombre: 'Estudio comparativo', nota: 'CIS Puebla · Locatel · visita al CASP', tramos: [
+    { nombre: 'Prueba piloto encuesta COEMERE', desde: '2026-08-01', hasta: '2026-08-31', hecho: true, nota: '5 sedes · 82 recorridos · 79 entrevistas' },
+    { nombre: 'Estudio comparativo / Visitas a centros de atención', nota: 'CIS Puebla · Locatel CDMX · visita al CASP', tramos: [
       { desde: '2026-09-01', hasta: '2026-09-30', hecho: true },
       { desde: '2026-12-01'},
     ] },
@@ -273,7 +273,7 @@ confirmaron antes de la sesión, quita `pendiente: true` y deja la barra sólida
 
 ---
 layout: contenido
-titulo: Actores relacionados
+titulo: Actores relacionados - Mesas de trabajo interinstitucionales
 ---
 
 <Aro nombre="arg" :x="4" :y="14" :tam="220" :ondas="3" :opacidad="0.12" />
