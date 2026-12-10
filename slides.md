@@ -103,9 +103,9 @@ titulo: Canales de atención
   modelo="MUAC"
   modelo-pie="El modelo · el «cómo»"
   :canales="[
-    { nombre: 'CASP — Pachuca', pie: 'El centro: el «dónde». Canal insignia, con Ventanilla Digital, donde el modelo ya se probó en campo.', insignia: true },
-    { nombre: 'Ventanillas de las dependencias', pie: 'El mismo estándar aplicado en cada ventanilla del estado.' },
-    { nombre: 'Canales digitales', pie: 'RUTS, Protesta Ciudadana y chatbot en RUTS y WhatsApp.', pendiente: true },
+    { nombre: 'CASP — Pachuca', pie: 'El centro: el «dónde». Canal insignia, con Ventanilla Digital', insignia: true },
+    { nombre: 'Ventanillas universales', pie: 'El mismo estándar aplicado en cada ventanilla del estado.' },
+    { nombre: 'Canales digitales', pie: 'RUTS, Protesta Ciudadana (quejas de la atención brindada) y chatbot en RUTS y WhatsApp.', pendiente: true },
     { nombre: 'Escalabilidad regional', pendiente: true },
   ]"
 />
@@ -133,7 +133,7 @@ Gobernador.
 
 ---
 layout: contenido
-titulo: Trámites en proceso de ratificación
+titulo: Trámites ratificados
 ---
 
 <Aro nombre="arg" :x="96" :y="12" :tam="220" :ondas="3" :opacidad="0.12" />
@@ -166,9 +166,9 @@ titulo: Trámites en proceso de ratificación
 
 <aside class="tramites__lado">
 
-<p class="tramites__cifra"><strong>185</strong><span>trámites ratificados de 385 trámites</span></p>
+<p class="tramites__cifra"><strong>207</strong><span>trámites ratificados de 385 trámites propuestos.</span></p>
 
-<p class="tramites__cifra tramites__cifra--alerta"><strong>2</strong><span>dependencias justificadas</span></p>
+<p class="tramites__cifra tramites__cifra--alerta"><strong>2</strong><span>dependencias sin trámites a ofrecer en el CASP.</span></p>
 
 <CodigoQR
   url="https://drive.google.com/drive/folders/1YrziWp0zfhMalH666AOXFtMawXe6MNqq?usp=sharing"
@@ -234,9 +234,9 @@ titulo: Antecedentes y ruta crítica de insumos
     ] },
     { nombre: 'Selección de trámites', desde: '2026-09-07', hasta: '2026-10-23', hecho: true, nota: 'Preselección de trámites bajo criterios de viabilidad' },
     { nombre: 'Diagnóstico inicial', desde: '2026-10-01', hasta: '2026-10-31', hecho: true, nota: '7 hallazgos y 9 recomendaciones' },
-    { nombre: 'Grupos focales', desde: '2026-12-15', hasta: '2026-12-23', nota: 'Expertos de accesibilidad y buena atención · sede COEMERE' },
+    { nombre: 'Mesas de trabajo interinstitucionales', desde: '2026-12-15', hasta: '2026-12-23', nota: 'Expertos de accesibilidad y buena atención' },
     { nombre: 'Consulta digital', desde: '2027-01-04', hasta: '2027-02-04', nota: 'Ciudadanía en línea: dentro del RUTS y por redes sociales' },
-    { nombre: 'Levantamiento estadístico', desde: '2027-01-18', hasta: '2027-03-12', nota: 'En campo, vía los enlaces de las dependencias · fechas por confirmar', pendiente: true },
+    { nombre: 'Levantamiento estadístico', desde: '2027-01-18', hasta: '2027-03-12', nota: 'En campo, vía los enlaces de las dependencias', pendiente: true },
   ]"
 />
 
@@ -283,8 +283,8 @@ titulo: Actores relacionados
 <Actores
   :principales="[
     { nombre: 'Oficialía Mayor', rol: 'Autoridad administrativa del gobierno.', aporta: 'Habilita recursos y espacios, e instruye de forma transversal a las dependencias.' },
-    { nombre: 'Atención al Pueblo', rol: 'Despacho del Gobernador. Contacto directo con la ciudadanía.', aporta: 'Atiende y canaliza solicitudes, peticiones y propuestas ciudadanas.' },
-    { nombre: 'COEMERE', rol: 'Agencia de Transformación Digital. Área ejecutora y técnica.', aporta: 'Diseña el MUAC, integra el RUTS y coordina la ruta crítica.' },
+    { nombre: 'Despacho del Gobernador', rol: 'Atención al Pueblo. Contacto directo con la ciudadanía.', aporta: 'Atiende y canaliza solicitudes, peticiones y propuestas ciudadanas.' },
+    { nombre: 'UPLAPH', rol: 'COEMERE, Agencia de Transformación Digital. Área ejecutora y técnica.', aporta: 'Diseña el MUAC, integra el RUTS y coordina la ruta crítica.' },
   ]"
   :secundarios="[
     { nombre: 'CEDSPI', aporta: 'Pertinencia cultural y lingüística.' },
@@ -329,13 +329,15 @@ inverso: true
 
 Siguientes pasos
 
-> **1 · Culminar el proceso de ratificación de los trámites** a brindar en el CASP por parte de las dependencias.
+> **1 · Autorizar los 207 trámites ratificados** a brindar en el CASP por parte de las dependencias.
 
-> 2 · Ejecutar **mesas de trabajo** interinstitucionales para identificación de estrategias y protocolos de **atención**.
+> 2 · Autorizar la convocatoria de **mesas de trabajo** interinstitucionales y **levantamiento estadístico** para identificación de estrategias y protocolos de **atención**.
 
-> **3 · Desarrollo de la plataforma** para asignación de citas.
+> **3 · Autorizar el desarrollo de la plataforma** para asignación de citas.
 
-> **4 · Capacitación y certificación** del personal de ventanilla (UNIDEH / CENTRO) con la validación de la **Oficialía Mayor**.
+> **4 · Inclusión de los trámites y servicios** a los municipios de la zona metropolitana.
+
+> **5 · Capacitación y certificación** del personal de ventanilla (UNIDEH / CENTRO) con la validación de la **Oficialía Mayor**.
 
 <!--
 CIERRE DEL ARGUMENTO (minuto 8)
