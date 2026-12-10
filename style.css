@@ -250,7 +250,9 @@
 .slidev-layout .tramites__lado {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  /* Tres cifras y el QR en la misma columna: con `--space-5` entre bloques la
+     última cifra empuja al QR fuera de la lámina. */
+  gap: var(--space-3);
   width: 11.5rem;
 }
 
@@ -265,7 +267,7 @@
 .slidev-layout .tramites__cifra strong {
   color: var(--brand-primary);
   display: block;
-  font-size: 2.1rem;
+  font-size: 1.7rem;
   font-weight: var(--font-weight-bold);
   letter-spacing: -0.02em;
   line-height: 1;

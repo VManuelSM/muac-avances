@@ -146,31 +146,33 @@ titulo: Trámites en proceso de ratificación
   :filas="[
     { nombre: 'Movilidad y Transporte', propuestos: 4, ratificados: 4 },
     { nombre: 'Seguridad Pública', propuestos: 1, ratificados: 1 },
-    { nombre: 'Infraestructura Pública y Desarrollo Urbano Sostenible', propuestos: 36, ratificados: 27 },
-    { nombre: 'Medio Ambiente y Recursos Naturales', propuestos: 7, ratificados: 4 },
+    { nombre: 'Infraestructura Pública y Desarrollo Urbano Sostenible', propuestos: 36, ratificados: 60 },
+    { nombre: 'Medio Ambiente y Recursos Naturales', propuestos: 7, ratificados: 9 },
+    { nombre: 'Bienestar e Inclusión Social', propuestos: 12, ratificados: 18 },
+    { nombre: 'Hacienda', propuestos: 37, ratificados: 64 },
+    { nombre: 'Desarrollo Económico', propuestos: 4, ratificados: 4 },
+    { nombre: 'Turismo', propuestos: 2, ratificados: 2 },
+    { nombre: 'Sistema para el Desarrollo Integral de la Familia del Estado de Hidalgo', propuestos: 1, ratificados: 1 },
     { nombre: 'Contraloría', propuestos: 2, ratificados: 1 },
-    { nombre: 'Cultura', propuestos: 7, ratificados: 3 },
-    { nombre: 'Bienestar e Inclusión Social', propuestos: 12, ratificados: 4 },
-    { nombre: 'Hacienda', propuestos: 37, ratificados: 9 },
+    { nombre: 'Cultura', propuestos: 7, ratificados: 4 },
     { nombre: 'Trabajo y Previsión Social', propuestos: 6, ratificados: 1 },
-    { nombre: 'Gobierno', propuestos: 68, ratificados: 10 },
-    { nombre: 'Educación Pública', propuestos: 173, ratificados: 9, nota: 'Justificó' },
-    { nombre: 'Agricultura y Desarrollo Rural', propuestos: 22, ratificados: 0 },
-    { nombre: 'Procuraduría General de Justicia', propuestos: 5, ratificados: 0 },
-    { nombre: 'Desarrollo Económico', propuestos: 4, ratificados: 0 },
+    { nombre: 'Gobierno', propuestos: 68, ratificados: 12 },
+    { nombre: 'Educación Pública', propuestos: 173, ratificados: 0, nota: 'Justificó' },
+    { nombre: 'Agricultura y Desarrollo Rural', propuestos: 22, ratificados: 22},
+    { nombre: 'Procuraduría General de Justicia', propuestos: 5, ratificados: 4 },
     { nombre: 'Salud', propuestos: 1, ratificados: 0, nota: 'Justificó' },
   ]"
 />
 
 <aside class="tramites__lado">
 
-<p class="tramites__cifra"><strong>180</strong><span>de 385 trámites ratificados</span></p>
+<p class="tramites__cifra"><strong>185</strong><span>trámites ratificados de 385 trámites</span></p>
 
 <p class="tramites__cifra tramites__cifra--alerta"><strong>2</strong><span>dependencias justificadas</span></p>
 
 <CodigoQR
   url="https://drive.google.com/drive/folders/1YrziWp0zfhMalH666AOXFtMawXe6MNqq?usp=sharing"
-  :lado="190"
+  :lado="150"
   pie="Base completa del Anexo A"
 />
 
@@ -187,15 +189,22 @@ Esta lámina existe para cerrar la discrepancia de cifras. Dilo de frente antes
 de que lo pregunten: «La lista base es el Anexo A: 385 trámites. El 409 que
 circuló era un corte anterior del CASP.»
 
-El dato duro es uno solo: **de 385 trámites, solo 73 están ratificados por las
-dependencias.** Un 19 por ciento. No leas la tabla.
+El dato duro es uno solo: **de 385 trámites, 185 están ratificados por las
+dependencias.** Un 48 por ciento. No leas la tabla.
 
-Luego señala el bloque en ceros: Agricultura, Procuraduría, Desarrollo Económico y
-Salud. Tres no han contestado y una justificó. Ahí es donde pega la petición
-del bloque 4: sin instrucción transversal, esos renglones no se mueven.
+Luego señala los renglones en ceros: Educación Pública, Agricultura y Salud.
+Dos justificaron y una no ha contestado. Ahí es donde pega la petición del
+bloque 4: sin instrucción transversal, esos renglones no se mueven.
 
-Educación Pública es el volumen: 173 trámites con 9 ratificados. Si pregunta
-por dónde empezar, es por ahí.
+Educación Pública es el volumen: 173 trámites y ninguno ratificado. Es, sola,
+casi la mitad de lo que falta. Si pregunta por dónde empezar, es por ahí.
+
+OJO — dos cosas que no cuadran en la tabla y que te pueden preguntar:
+cuatro dependencias traen más ratificados que propuestos (Infraestructura
+36/60, Medio Ambiente 7/10, Bienestar 12/18 y Hacienda 37/64), y la columna
+de propuestos suma 387, no 385. Si la columna de propuestos quedó de un corte
+anterior, se actualiza antes de la sesión; si no, no proyectes la cifra de
+avance por dependencia.
 
 El QR lleva a la base completa en Drive. Dilo y sigue: no te detengas a que lo
 escaneen.

@@ -2,14 +2,14 @@
 /**
  * Avance de ratificación del Anexo A, dependencia por dependencia.
  *
- * La lámina existe para cerrar la discrepancia de cifras: la lista base es de
- * 385 trámites y de esos solo 73 están ratificados. Los renglones en ceros son
- * la lista de a quién hay que ir a buscar.
+ * La lámina existe para cerrar la discrepancia de cifras: la lista base es la
+ * del Anexo A. Los renglones van de mayor a menor y los ceros quedan al pie:
+ * esa es la lista de a quién hay que ir a buscar.
  */
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
-const props = defineProps<{
-  /** Un renglón por dependencia, en el orden en que se quieren leer. */
+const props = withDefaults(defineProps<{
+  /** Un renglón por dependencia. El orden lo decide `orden`, no el arreglo. */
   filas: {
     nombre: string
     propuestos: number
@@ -17,7 +17,22 @@ const props = defineProps<{
     /** Por qué está en ceros: «Sin contestar», «Justificó»… */
     nota?: string
   }[]
-}>()
+  /**
+   * Criterio de ordenamiento, siempre de mayor a menor:
+   * - `ratificados` (por omisión): lo ya cerrado arriba y los ceros al pie,
+   *   que es el remate de la lámina —a quién hay que ir a buscar—.
+   * - `propuestos`: por volumen comprometido.
+   * - `avance`: por porcentaje.
+   * - `manual`: respeta el orden del arreglo.
+   *
+   * Se ordena aquí y no en el arreglo para que al actualizar las cifras el
+   * orden se recalcule solo: una tabla de diecisiete renglones reordenada a
+   * mano es una errata esperando a la sesión.
+   */
+  orden?: 'ratificados' | 'propuestos' | 'avance' | 'manual'
+}>(), {
+  orden: 'ratificados',
+})
 
 const raiz = ref<HTMLElement>()
 const activo = ref(false)
@@ -42,11 +57,21 @@ onMounted(() => {
 
 onBeforeUnmount(() => observador?.disconnect())
 
-const renglones = computed(() => props.filas.map(f => ({
-  ...f,
-  avance: f.propuestos === 0 ? 0 : f.ratificados / f.propuestos,
-  cero: f.ratificados === 0,
-})))
+const renglones = computed(() => {
+  const filas = props.filas.map(f => ({
+    ...f,
+    avance: f.propuestos === 0 ? 0 : f.ratificados / f.propuestos,
+    cero: f.ratificados === 0,
+  }))
+
+  const clave = props.orden
+  if (clave === 'manual')
+    return filas
+
+  // Desempate por volumen propuesto: entre dos dependencias con los mismos
+  // ratificados, pesa más la que tiene más trámites en juego.
+  return filas.sort((a, b) => b[clave] - a[clave] || b.propuestos - a.propuestos)
+})
 
 const total = computed(() => {
   const propuestos = renglones.value.reduce((s, f) => s + f.propuestos, 0)
@@ -129,10 +154,13 @@ function pct(v: number) {
   width: 100%;
 }
 
+/* Diecisiete dependencias más encabezado y total. Con el cuerpo a 0.62rem no
+   caben: la tabla se sale por abajo y se come el QR. El tamaño lo manda el
+   número de renglones, no el gusto. */
 .tram__tabla {
   border-collapse: collapse;
-  font-size: 0.62rem;
-  line-height: 1.2;
+  font-size: 0.55rem;
+  line-height: 1.15;
   table-layout: fixed;
   width: 100%;
 }
@@ -154,7 +182,7 @@ function pct(v: number) {
 .tram__tabla thead th {
   border-bottom: 2px solid var(--brand-secondary);
   color: var(--text-muted);
-  font-size: 0.55rem;
+  font-size: 0.5rem;
   font-weight: var(--font-weight-semibold);
   letter-spacing: 0.06em;
   padding: 0 var(--space-2) var(--space-1);
@@ -174,7 +202,7 @@ function pct(v: number) {
 }
 
 .tram__tabla :is(th, td) {
-  padding: 0.24rem var(--space-2);
+  padding: 0.12rem var(--space-2);
 }
 
 .tram__tabla tbody tr {
@@ -266,9 +294,9 @@ function pct(v: number) {
 
 .tram__tabla tfoot :is(th, td) {
   color: var(--text-primary);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: var(--font-weight-bold);
-  padding-top: var(--space-2);
+  padding-top: var(--space-1);
 }
 
 .tram__tabla tfoot .tram__num--ok { color: var(--brand-primary); }
